@@ -39,3 +39,30 @@ def convert_temperature(amount, source_unit, target_unit):
         return (temp_celsius * 9 / 5) + 32
     elif target_unit == "kelvin":
         return temp_celsius + 273.15
+    
+
+
+while True:
+    try:
+        amount = float(input("Enter value: "))
+        source_unit = input("From unit: ").strip().lower()
+        target_unit = input("To unit: ").strip().lower()
+
+        if source_unit in length_units and target_unit in length_units:
+            result = convert_length(amount, source_unit, target_unit)
+
+        elif source_unit in weight_units and target_unit in weight_units:
+            result = convert_weight(amount, source_unit, target_unit)
+
+        elif source_unit in temperature_units and target_unit in temperature_units:
+            result = convert_temperature(amount, source_unit, target_unit)
+
+        else:
+            raise ValueError("Invalid unit category")
+
+        print(f"\nResult: {amount} {source_unit} = {result:.4f} {target_unit}\n")
+
+    except ValueError as e:
+        print("Error:", e)
+
+    print("-----------------------------------\n")
