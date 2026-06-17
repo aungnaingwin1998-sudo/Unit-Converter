@@ -41,6 +41,21 @@ def convert_temperature(amount, source_unit, target_unit):
         return temp_celsius + 273.15
     
 
+print("===================================")
+print("        UNIT CONVERTER")
+print("===================================")
+
+print("\nAvailable Conversions:")
+print("1. Length → km, m, cm, mm")
+print("2. Weight → kg, g, mg, lb")
+print("3. Temperature → Celsius, Fahrenheit, Kelvin")
+
+print("\n===================================\n")
+
+length_units = ["km", "m", "cm", "mm"]
+weight_units = ["kg", "g", "mg", "lb"]
+temperature_units = ["celsius", "fahrenheit", "kelvin"]
+
 
 while True:
     try:
